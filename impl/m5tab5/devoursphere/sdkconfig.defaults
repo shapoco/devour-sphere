@@ -36,6 +36,9 @@ CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Code and constants are read from flash through the cache. This chip
+# revision is limited to 40 MHz there, so at least not the default DIO.
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
 
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
